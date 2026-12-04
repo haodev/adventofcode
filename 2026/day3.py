@@ -10,25 +10,25 @@ with open(file_path, "r") as input_file:
     grid = [list(line) for line in input_file.read().splitlines()]
 # print(grid)
 
-# Part 1
-# ct = 0
-# s = len(grid)
-# for i in range(s-1):
-#     for j in range(s-1):
-#         if grid[i][j] == '#':
-#             max_n = min(s-i, s-j) # max side of the inner square
-#             for n in range(1, max_n): # side at least 1!
-#                 isSquare = True
-#                 corners = [(0, n), (n, 0), (n, n)]
-#                 for r, c in corners:
-#                     if grid[i + r][j + c] != '#':
-#                         isSquare = False
-#                         break
-#                 ct += 1 if isSquare else 0
+### Part 1 ###
+ct = 0
+s = len(grid)
+for i in range(s-1):
+    for j in range(s-1):
+        if grid[i][j] == '#':
+            max_n = min(s-i, s-j) # max side of the inner square
+            for n in range(1, max_n): # side at least 1!
+                isSquare = True
+                corners = [(0, n), (n, 0), (n, n)]
+                for r, c in corners:
+                    if grid[i + r][j + c] != '#':
+                        isSquare = False
+                        break
+                ct += 1 if isSquare else 0
 
-# print(ct)
+print(ct)
 
-# Part 2 - generalized, includes rotation squares
+### Part 2 ### - generalized, includes rotation squares
 ct = 0
 s = len(grid)
 for i in range(s-1):
